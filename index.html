@@ -1,0 +1,325 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Are My Purpose - Purpose Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #9e1414, #e6d7f0, #9c4949);
+            color: #5a4a5a;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Mobile-first responsive */
+        @media (max-width: 768px) {
+            body { font-size: 14px; }
+            section { padding: 40px 20px; }
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        #hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em;
+            color: #6c1616;
+            margin-bottom: 10px;
+        }
+        #hero p {
+            font-size: 1.2em;
+            color: #130313;
+        }
+        /* Floating hearts animation */
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: #bb7474;
+            animation: float 6s infinite ease-in-out;
+        }
+        .heart:nth-child(odd) { animation-delay: -2s; }
+        .heart:nth-child(even) { animation-delay: -4s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Falling Petals */
+        .petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTkgMUM5IDMuNSAxMC41IDUgMTIgNUMxMy41IDUgMTUgMy41IDE1IDFDMTEgMSAxMSAzIDkgM1oiIGZpbGw9IiNmMGMwYzAiLz4KPHBhdGggZD0iTTkgMTVDOSAxMi41IDEwLjUgMTEgMTIgMTFDMTMuNSA5IDE1IDcuNSAxNSAxNUMxMSAxNSAxMSAxMyA5IDEzWiIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4=') no-repeat center;
+            animation: fall 10s linear infinite;
+        }
+        .petal:nth-child(odd) { animation-delay: -5s; }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: #d28c8c;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        section p, section li {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        /* Why You Are My Purpose */
+        #why {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 40px;
+        }
+
+        /* Our Little Universe */
+        #universe {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 40px;
+        }
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .moment {
+            background: #f9f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .moment h3 {
+            font-family: 'Dancing Script', cursive;
+            color: #8b7b8b;
+        }
+
+        /* Message From My Heart */
+        #message {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 40px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2em;
+            line-height: 1.8;
+        }
+
+        /* Promise Section */
+        #promises {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+        }
+        .promise {
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Closing Section */
+        #closing {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        #closing p {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+              color: #8B0000; /* Example: Dark red for the wording */
+        }
+        .glowing-heart {
+            font-size: 4em;
+            color: #9c5959;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #795252; }
+            to { text-shadow: 0 0 20px #d4a5a5, 0 0 30px #d4a5a5; }
+        }
+
+        /* Music Toggle */
+        #music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5em;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Falling Petals Background -->
+    <div class="petals">
+        <div class="petal" style="left: 10%; animation-duration: 8s;"></div>
+        <div class="petal" style="left: 20%; animation-duration: 12s;"></div>
+        <div class="petal" style="left: 30%; animation-duration: 10s;"></div>
+        <div class="petal" style="left: 40%; animation-duration: 9s;"></div>
+        <div class="petal" style="left: 50%; animation-duration: 11s;"></div>
+        <div class="petal" style="left: 60%; animation-duration: 13s;"></div>
+        <div class="petal" style="left: 70%; animation-duration: 7s;"></div>
+        <div class="petal" style="left: 80%; animation-duration: 14s;"></div>
+        <div class="petal" style="left: 90%; animation-duration: 6s;"></div>
+    </div>
+
+    <!-- Music Toggle Button -->
+    <button id="music-toggle">🎵</button>
+    <audio id="bg-music" loop>
+        <source src="https://pixabay.com/sound-effects/search/film%20&%20special%20effects/" type="audio/wav"> <!-- Placeholder: Replace with a romantic instrumental MP3 URL -->
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="floating-hearts">
+            <div class="heart" style="left: 10%; top: 20%;">💖</div>
+            <div class="heart" style="left: 50%; top: 40%;">💕</div>
+            <div class="heart" style="left: 80%; top: 60%;">💗</div>
+            <div class="heart" style="left: 30%; top: 80%;">💓</div>
+        </div>
+        <h1>Happy Purpose Day!!</h1>
+        <p>On this Purpose Day, I celebrate the reason my heart believes.</p>
+    </section>
+
+    <!-- Why You Are My Purpose -->
+    <section id="why">
+        <h2>Why You Are My Purpose</h2>
+        <p>In the quiet moments of my life, when the world feels vast and uncertain, you are the anchor that steadies my soul. You give me meaning in every sunrise, strength in every storm, and direction in every path I choose. Your love is the poetry that fills my days, the warmth that chases away the cold, and the light that guides me home. With you, every breath feels like a purpose fulfilled, every dream a reality waiting to unfold. You are not just my love; you are my reason, my heart's deepest truth.</p>
+    </section>
+
+    <!-- Our Little Universe -->
+    <section id="universe">
+        <h2>Our Little Universe</h2>
+        <div class="timeline">
+            <div class="moment">
+                <h3>The Day We Met</h3>
+                <p>A chance encounter that sparked a thousand stars in my sky. ✨</p>
+            </div>
+            <div class="moment">
+                <h3>The Day I Realized You're My Forever</h3>
+                <p>When I knew your smile was the only one I'd ever need. 💫</p>
+            </div>
+            <div class="moment">
+                <h3>Today — Celebrating Purpose Day</h3>
+                <p>Honoring the love that defines us, now and always. 💌</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message From My Heart -->
+    <section id="message">
+        <h2>Message From My Heart</h2>
+        <p>My dearest love,</p>
+        <p>In your eyes, I see the universe unfolding, a tapestry of dreams woven just for us. You are the melody in my silence, the color in my world, the forever in my heart. Every moment with you feels like a gentle whisper of destiny, reminding me that you are my purpose, my joy, my everything. I cherish you more than words can say, and I promise to love you with every beat of my heart. 💖✨</p>
+        <p>Yours eternally,</p>
+        <p>Your love</p>
+        <p>Mrs. Luthra </p>
+    </section>
+
+    <!-- Promise Section -->
+    <section id="promises">
+        <h2>My Promises to You</h2>
+        <div class="promise">“I choose you, every day.”</div>
+        <div class="promise">“You’ll never walk alone.”</div>
+        <div class="promise">“In your arms, I find my home.”</div>
+        <div class="promise">“Together, we’ll chase every dream.”</div>
+    </section>
+
+    <!-- Closing Section -->
+    <section id="closing">
+        <p>Happy Purpose Day, my love. You are my today, my tomorrow, my always.</p>
+        <div class="glowing-heart">💖</div>
+    </section> 
+
+    <script>
+        // Music Toggle Functionality
+        const musicToggle = document.getElementById('music-toggle');
+        const bgMusic = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.textContent = '🎵';
+            } else {
+                bgMusic.play();
+                musicToggle.textContent = '🔇';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Smooth Scroll Animation on Section Visibility
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
